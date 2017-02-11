@@ -42,11 +42,10 @@ MacOS: Use Homebrew to install Gradle
 
     brew install gradle
 
-Alternatively, you can also install it manually using Gradle's [instructions](https://gradle.org/install#manually).
+Windows: Install via Gradle's official [instructions](https://gradle.org/install#manually).
 
-Windows:
 ### Install Docker
-TODO: Origin latest is currently compatible with Docker 1.12 - need to retrieve link for 1.12(.3), as the one from Docker is 1.13 and may introduce compatibility issues.
+Docker for Mac v1.12.6 is mirrored [here](https://fs.rezie.uk/utils/Docker-1.12.6.dmg).
 
 ### IDEs and Text Editors
 This is purely up to your preference. The more common choices for full fledged IDEs are usually [Eclipse](http://www.eclipse.org/downloads/) or [IntelliJ](https://www.jetbrains.com/idea/download/). For text editors, [Visual Studio Code](https://code.visualstudio.com) and [Atom](https://atom.io) are good cross platform choices. If you are on Windows, also consider [Notepad++](https://notepad-plus-plus.org/download/), and if you are on MacOS, try out [Sublime Text](https://www.sublimetext.com/3)
