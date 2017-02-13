@@ -1,9 +1,12 @@
 **Background Information**
 
+These are all recommended reading for those that are new to Docker (or if you wanted to brush up on the subject). Certain aspects of Docker that deserve extra attention, such as volumes/storage, may have their own articles below.
+
 You can ignore the Fig portions: https://www.codementor.io/docker/tutorial/what-is-docker-tutorial-andrew-baker-oreilly
 
 Another good primer: https://medium.freecodecamp.com/a-beginner-friendly-introduction-to-containers-vms-and-docker-79a9e3e119b#.w27msacgp
 
+Docker storage introduction: https://deis.com/blog/2016/docker-storage-introduction/
 
 ***
 
