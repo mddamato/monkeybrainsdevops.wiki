@@ -35,7 +35,7 @@ Use Homebrew to install Gradle
 You can also install or check out other configurations via Gradle's official [instructions](https://gradle.org/install#manually).
 
 ### Install Docker
-Docker for Mac v1.12.6 is mirrored [here](https://fs.rezie.uk/utils/Docker-1.12.6.dmg).
+Docker for Mac v1.12.6 is mirrored [here](https://fs.rezie.uk/utils/mac/docker/1.12.6.14937/Docker.dmg).
 
 ### IDEs and Text Editors
 This is purely up to your preference. The more common choices for full fledged IDEs are usually [Eclipse](http://www.eclipse.org/downloads/) or [IntelliJ](https://www.jetbrains.com/idea/download/). For text editors, [Visual Studio Code](https://code.visualstudio.com) and [Atom](https://atom.io) are good cross platform choices. You may also want to try out [Sublime Text](https://www.sublimetext.com/3), which is another lightweight editor.

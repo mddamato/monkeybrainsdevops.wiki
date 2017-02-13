@@ -27,7 +27,7 @@ You can verify that the JDK version has been installed (as opposed to the JRE) b
 Install via Gradle's official [instructions](https://gradle.org/install#manually).
 
 ### Install Docker
-If you are on Windows 10: **TODO** Provide link for Windows version of 1.12.6.
+If you are on Windows 10, docker 1.12.6 is mirrored [here](https://fs.rezie.uk/utils/win/docker/1.12.6.9655/InstallDocker.msi).
 Otherwise, you can either request access to an EC2 instance, or use Docker via a Linux VM (e.g. with Virtualbox)
 
 ### IDEs and Text Editors
