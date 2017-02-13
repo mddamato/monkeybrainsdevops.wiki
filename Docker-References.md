@@ -61,13 +61,15 @@ This returns a list of matching images, which can also include third-party (non-
 
    docker search image_name:tag_name
 
-which isn't particularly helpful. The simplest way around this is to use the image's Docker Hub page. Workarounds using the CLI is available. One particular method uses a parser such as [jq](https://stedolan.github.io/jq/) to aid with legibility
+which isn't particularly helpful. The simplest way around this is to use the image's Docker Hub page. Workarounds using the CLI is available. One particular method uses the `curl` command on the image's tags URL to retrieve a JSON list of all available tags. Because the list isn't formatted, you may then likely want to use a JSON parser such as [jq](https://stedolan.github.io/jq/) to aid with legibility
 
     curl https://registry.hub.docker.com/v2/repositories/library/rabbitmq/tags/ | jq
 
-jq has various [options available](https://stedolan.github.io/jq/tutorial/) to further improve the resulting output. For example, it is likely the case that you would only like to know the tag names
+`jq` has various [options available](https://stedolan.github.io/jq/tutorial/) to further improve the resulting output. For example, it is likely the case that you would like to only know the tag names
 
     curl https://registry.hub.docker.com/v2/repositories/library/rabbitmq/tags/ | jq ".results[].name"
+
+This would yield a list of all the "name" attributes from the image, in this case, RabbitMQ. Note that even with this method you must know the tags URL. However, this may be useful if you have a need to retrieve your image's tags via a script, such as when performed in a Jenkins job.
 
 ***
 
