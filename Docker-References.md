@@ -1,4 +1,4 @@
-**Background Information**
+**Docker Background and Introduction**
 
 These are all recommended reading for those that are new to Docker (or if you wanted to brush up on the subject). Certain aspects of Docker that deserve extra attention, such as volumes/storage, may have their own articles below.
 
