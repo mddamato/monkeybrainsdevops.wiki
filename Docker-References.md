@@ -59,7 +59,7 @@ The official [Docker Hub](https://hub.docker.com) site provides a trove of publi
 
 This returns a list of matching images, which can also include third-party (non-official) ones as well; the official image is marked as such with the `[OK]` label in the `OFFICIAL` column. Note that images with multiple tags are not displayed, nor is there a flag available to search by tags. Instead, the only available CLI method dealing with tag searching is
 
-   docker search image_name:tag_name
+    docker search image_name:tag_name
 
 which isn't particularly helpful. The simplest way around this is to use the image's Docker Hub page. Workarounds using the CLI is available. One particular method uses the `curl` command on the image's tags URL to retrieve a JSON list of all available tags. Because the list isn't formatted, you may then likely want to use a JSON parser such as [jq](https://stedolan.github.io/jq/) to aid with legibility
 
@@ -102,7 +102,8 @@ This would yield a list of all the "name" attributes from the image, in this cas
 3. Access the management console by pointing your browser to `localhost:8080` If the container started up correctly, you should be able to see the RabbitMQ management page and log in using the username/password pair guest/guest
 
 4. Stop and remove the container
-
+    ```
     docker kill rabbitmq
     * This is a utility command that combines the functionalities of docker stop and docker rm
     * Assumes that you named your container rabbitmq
+    ```
