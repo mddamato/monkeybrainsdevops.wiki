@@ -10,8 +10,14 @@ click the "New Repository" button:
 <img src="./resources/new-repo.png" width="200">  
 
 On the next page you want to make up a new name, select if it will be public or private and also initialize the repository with a readme file. In this case we dont want to have to pary for a private repository so choose public, create a new name for your repo, and check the box for "initialize with a readme".
-here is an example:    
+here is an example:  
+
+----
 <img src="./resources/new-repo-form.png" width="600">
+
+----
+
+
 
 
 
