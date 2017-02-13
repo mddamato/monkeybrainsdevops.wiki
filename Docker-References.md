@@ -49,7 +49,7 @@ While the option-less scenario above is simply, it is also probably impractical 
 1. Pull the image from Dockerhub
 
     ```
-    docker pull rabbitmq
+    docker pull rabbitmq:3-management
     ```
 
 2. Create and start a container
@@ -62,4 +62,14 @@ While the option-less scenario above is simply, it is also probably impractical 
     1. As aforementioned, the `-d` option causes the container to run in the background, freeing up your terminal
     2. The `--hostname` flag sets the container's hostname. This isn't usually required, but will come into play with more advanced usage of Docker
     3. The `--name` flag sets the name of the container. By default Docker will name your containers using random English words in the format `{word1}_{word2}`. This is useful for when you are trying to reference your containers (e.g. for logs or deletion), and would prefer to a set name
-    4. The `-p` flag maps a port on your localhost 
+    4. The `-p` flag maps a port on your localhost to the container's port using the format `host_port:container_port`. In this case, RabbitMQ exposes its management console on the 15672 port, and you can specify any valid host port as desired. If this flag is not provided, then you can only access the console page if you are executing commands directly within the container, e.g. by using `docker exec`
+    5. The last parameter is the name of the RabbitMQ image and its tag name. Note that if you did not attempt a pull in the previous step, `docker run` will also do that for you if the Docker daemon does not find the image locally
+
+3. Access the management console by pointing your browser to `localhost:8080` If the container started up correctly, you should be able to see the RabbitMQ management page and log in using the username/password pair guest/guest
+
+4. Stop and remove the container
+
+    docker kill rabbitmq
+    * This is a utility command that combines the functionalities of docker stop and docker rm
+    * Assumes that you named your container rabbitmq
+
