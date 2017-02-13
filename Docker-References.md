@@ -51,7 +51,7 @@ While the option-less scenario above is simply, it is also probably impractical 
 
 ### Other considerations
 
-**(Trivia) Image discovery**
+**Trivia - Image discovery**
 
 The official [Docker Hub](https://hub.docker.com) site provides a trove of publicly accessible images that you can download, as well as documentation to go along with them. You can have similar functionality in CLI-land, but it can become more complicated. The basic syntax to search for images is
 
