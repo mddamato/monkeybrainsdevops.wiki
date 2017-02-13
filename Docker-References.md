@@ -12,6 +12,8 @@ Docker storage introduction: https://deis.com/blog/2016/docker-storage-introduct
 
 **One-stop-shop Reference Guides**
 
+These are links to reference documentation for Docker, usually from Docker's official site. Be mindful of the version numbers of the documentation, as features can come and go rather easily in the Docker world.
+
 On the CLI: https://docs.docker.com/v1.12/engine/reference/commandline/
 
 On building images: https://docs.docker.com/v1.12/engine/reference/builder/
@@ -24,6 +26,8 @@ On running the images: https://docs.docker.com/v1.12/engine/reference/run/
 
 **(Very) Basic Usage**
 
+This provides you with the most basic of basics workflow in using Docker. No optional parameters are supplied to the commands used in this scenario.
+
 1. At its most basic, you can build images from your applications by running `docker build .` This specific command assumes that you have a Dockerfile in the current directory. 
 2. Once your image has been built successfully, you can verify this through `docker images`.
 3. Then to run your image, you can use `docker run image_name` to create a container of your image and start it. And to stop the image, hit `Ctrl+C`.
@@ -31,9 +35,31 @@ On running the images: https://docs.docker.com/v1.12/engine/reference/run/
 
 **Fun with options**
 
-As mentioned earlier, there are usually various additional commands that you can supply to your commands. For example, as a variable of the above usage steps:
+While the option-less scenario above is simply, it is also probably impractical and not what you will want to stick with. The scenario below uses all of the commands from above, but also supplying extra options to modify the default behaviors. 
 
-1. You can also build using the `-t` flag, which allows you to tag your image (by default, your images will be tagged with `latest`). If you have a specific version number in mind, say v0.0.1, you can use `docker build -t v0.0.1 .`
+1. You can build images while supplying the `-t` flag, which allows you to tag your image (by default, your images will be tagged with `latest`). If you have a specific version number in mind, say v0.0.1, you can use `docker build -t v0.0.1 .`
 2. Once you have been making images for some time, you may want to be able to better filter the output of `docker images`. One reason may be that you want a list of your images created since a particular version, which is accomplished through `docker images -f "since=image_name:v0.0.4` This is particularly helpful if you've been creating different images (and not just by their tag value).
 3. By default, docker runs your container in the foreground, allowing you access to it immediately. You can have it run in the background instead if that is not necessary through `docker run -d image_name`. You can verify that it is running through `docker ps`. And once you do not need it anymore, you can stop it through `docker stop image_name`.
 4. Sometimes, you may need to force your images to be deleted (e.g. it is being depended upon by another image). Assuming that you are fine to go ahead with the deletion, this can then be accomplished using `docker rmi -f image_name`
+
+**Example: Running RabbitMQ**
+
+[RabbitMQ](https://www.rabbitmq.com) ([Dockerhub page](https://hub.docker.com/_/rabbitmq/)) is a messaging queue based on the [AMQP protocol](https://www.rabbitmq.com/tutorials/amqp-concepts.html) which can be quickly deployed with Docker. The following steps introduce new commands and/or options with brief explanations. Make sure to check out the reference docs above if you want to know more about them.
+
+1. Pull the image from Dockerhub
+
+    ```
+    docker pull rabbitmq
+    ```
+
+2. Create and start a container
+
+    ```
+    docker run -d --hostname my-rabbit --name some-rabbit -p 8080:15672 rabbitmq:3-management
+    * This command is taken from the RabbitMQ's Dockerhub page
+    ```
+    This command is the more common way of using `docker run`. A brief description on what it is doing:
+    1. As aforementioned, the `-d` option causes the container to run in the background, freeing up your terminal
+    2. The `--hostname` flag sets the container's hostname. This isn't usually required, but will come into play with more advanced usage of Docker
+    3. The `--name` flag sets the name of the container. By default Docker will name your containers using random English words in the format `{word1}_{word2}`. This is useful for when you are trying to reference your containers (e.g. for logs or deletion), and would prefer to a set name
+    4. The `-p` flag maps a port on your localhost 
