@@ -1,4 +1,4 @@
-**Docker Background and Introduction**
+### Docker Background and Introduction
 
 These are all recommended reading for those that are new to Docker (or if you wanted to brush up on the subject). Certain aspects of Docker that deserve extra attention, such as volumes/storage, may have their own articles below.
 
@@ -8,9 +8,12 @@ Another good primer: https://medium.freecodecamp.com/a-beginner-friendly-introdu
 
 Docker storage introduction: https://deis.com/blog/2016/docker-storage-introduction/
 
+Docker configuration: https://docs.docker.com/engine/admin/
+* Docker's official documentation for configuring the daemon has seen a melange of methods and changes that may or may not be simple to follow (e.g. for Centos/RHEL). If you run into issues, raise an issue or try searching for (recent) documentation for your desired distribution.
+
 ***
 
-**One-stop-shop Reference Guides**
+### One-stop-shop Reference Guides
 
 These are links to reference documentation for Docker, usually from Docker's official site. Be mindful of the version numbers of the documentation, as features can come and go rather easily in the Docker world.
 
@@ -23,6 +26,8 @@ On running the images: https://docs.docker.com/v1.12/engine/reference/run/
 **When in doubt, pass in** `--help` **to your docker command to view its help page (such as for the available options for that command). For in-depth information, check out the above links.**
 
 ***
+
+### Command Workflows
 
 **(Very) Basic Usage**
 
@@ -42,15 +47,42 @@ While the option-less scenario above is simply, it is also probably impractical 
 3. By default, docker runs your container in the foreground, allowing you access to it immediately. You can have it run in the background instead if that is not necessary through `docker run -d image_name`. You can verify that it is running through `docker ps`. And once you do not need it anymore, you can stop it through `docker stop image_name`.
 4. Sometimes, you may need to force your images to be deleted (e.g. it is being depended upon by another image). Assuming that you are fine to go ahead with the deletion, this can then be accomplished using `docker rmi -f image_name`
 
+***
+
+### Other considerations
+
+**(Trivia) Image discovery**
+
+The official [Docker Hub](https://hub.docker.com) site provides a trove of publicly accessible images that you can download, as well as documentation to go along with them. You can have similar functionality in CLI-land, but it can become more complicated. The basic syntax to search for images is
+
+    docker search image_name 
+
+This returns a list of matching images, which can also include third-party (non-official) ones as well; the official image is marked as such with the `[OK]` label in the `OFFICIAL` column. Note that images with multiple tags are not displayed, nor is there a flag available to search by tags. Instead, the only available CLI method dealing with tag searching is
+
+   docker search image_name:tag_name
+
+which isn't particularly helpful. The simplest way around this is to use the image's Docker Hub page. Workarounds using the CLI is available. One particular method uses a parser such as [jq](https://stedolan.github.io/jq/) to aid with legibility
+
+    curl https://registry.hub.docker.com/v2/repositories/library/rabbitmq/tags/ | jq
+
+jq has various [options available](https://stedolan.github.io/jq/tutorial/) to further improve the resulting output. For example, it is likely the case that you would only like to know the tag names
+
+    curl https://registry.hub.docker.com/v2/repositories/library/rabbitmq/tags/ | jq ".results[].name"
+
+***
+
+### Application Examples
+
 **Example: Running RabbitMQ**
 
-[RabbitMQ](https://www.rabbitmq.com) ([Dockerhub page](https://hub.docker.com/_/rabbitmq/)) is a messaging queue based on the [AMQP protocol](https://www.rabbitmq.com/tutorials/amqp-concepts.html) which can be quickly deployed with Docker. The following steps introduce new commands and/or options with brief explanations. Make sure to check out the reference docs above if you want to know more about them.
+[RabbitMQ](https://www.rabbitmq.com) ([Docker Hub page](https://hub.docker.com/_/rabbitmq/)) is a messaging queue based on the [AMQP protocol](https://www.rabbitmq.com/tutorials/amqp-concepts.html) which can be quickly deployed with Docker. The following steps introduce new commands and/or options with some explanations. Make sure to check out the reference docs above if you want to know more about them.
 
 1. Pull the image from Dockerhub
 
     ```
     docker pull rabbitmq:3-management
     ```
+    By default, `docker pull` will retrieve images from docker.io. This can be modified by changing your daemon configuration, such as if you need to retrieve images from private repositories.
 
 2. Create and start a container
 
@@ -72,4 +104,3 @@ While the option-less scenario above is simply, it is also probably impractical 
     docker kill rabbitmq
     * This is a utility command that combines the functionalities of docker stop and docker rm
     * Assumes that you named your container rabbitmq
-
