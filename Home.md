@@ -1,1 +1,1 @@
-Welcome to the monkeybrainsdevops wiki!
+This is a repository for information on "getting started" with general development practices, setup, and lessons/tutorials.
