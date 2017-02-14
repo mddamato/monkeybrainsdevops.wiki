@@ -27,31 +27,41 @@ This method that we will primarily use will have you build a Docker image from a
 
 1. Build your image and tag it appropriately
 
+    ```
     docker build -t registry/image_name:tag_name .
-
+    ```
 
 2. Push the image
-  
+
+    ```
     docker push registry/image_name:tag_name
+    ```
 
 3. Create a new Openshift project and the secrets for your registry
 
+    ```
     oc new-project project_name
     oc secrets new-dockercfg secret_name --docker-username=username --docker-password=password --docker-email=doesnt_matter --docker-server=registry_url
     oc secrets link default secret_name --for=pull
     * The secret should be linked to the service account that your project deploys with, as it will use the credentials to initiate the docker pull process. By default the "default" service account will be used
+    ```
 
 4. Create an imagestream from your image
 
+    ```
     oc import-image imagestream_name --from=image_name --confirm
     * The image_name refers to the same image name including the tag from the first step
     * Supply the --insecure flag if your Docker registry isn't configured to use https
+    ```
 
 5. Start a new deployment using the imagestream
 
+    ```
     oc new-app -i imagestream_name
+    ```
 
 6. Wait a moment for your app to deploy. You can also check its status
 
+    ```
     oc status -v
-    
+    ```
