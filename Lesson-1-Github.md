@@ -191,7 +191,7 @@ git checkout myNewBranch
 ```
 
 ### Pull Requests
-Okay so now we have 2 developers both working on separate branches `theirBranch` and `myNewBranch`. Also remember we have a shared branch called master. the master branch in this case is the single source of truth. Only finished code makes its way to the shared branch. In a lot of development teams there are procedures to follow before your code is allowed anywhere other than your own personal branch (local or remote). Lets assume in this case you ARE finished with your code ("with change number 1") and you want to move this into the master branch (publishing more or less). This is done with a Pull Request. I find this term a little misleading but basically its a request to pull code from YOUR branch INTO the shared/master branch. There are many ways to do this but generally it is done through the Git UI. So lets go to the repo home page and take a look.  
+Okay so now we have 2 developers both working on separate branches `theirBranch` and `myNewBranch`. Also remember we have a shared branch called master. the master branch in this case is the single source of truth. Only finished code makes its way to the shared branch. In a lot of development teams there are procedures to follow before your code is allowed anywhere other than your own personal branch (local or remote). Lets assume in this case YOU ARE finished with your code ("with change number 1") and you want to move this into the master branch (publishing more or less). This is done with a Pull Request. I find this term a little misleading but basically its a request to pull code from YOUR branch INTO the shared/master branch. There are many ways to do this but generally it is done through the Git UI. So lets go to the repo home page and take a look.  
 
 Around the middle of the page click on new pull request: <img src="./resources/pull_req_button.png" width="150">  
 Set the base to `master` and compare to `myNewBranch`. You should see:
@@ -204,11 +204,140 @@ At this point there is the option to do a lot of things like assign the request 
 We will assume all procedures have been followed and you are ready to merge your code.  
 Click on "Merge pull request" and then "Confirm merge" to merge the code from "myNewBranch" into the Master branch. You can now go to the home page of the repo, switch to the master branch, and you will see "with change number 1". It is important to note that at this time this merge only exists in the remote version of this branch and ti does not exist on your local machine.
 
-There are a few gotchas here. The code was successfully merged but this assumes that nothing in the master branch has changed since you first started working on your branch. Remember before we made your branch FROM the original master branch. This means we got a snapshot of master at the time `myNewBranch` was created. 
+There are a few gotchas here. The code was successfully merged but this assumes that nothing in the master branch has changed since you first started working on your branch. Remember at the beginning we made your branch FROM the original master branch. This means we got a snapshot of master at the time `myNewBranch` was created. What if since then a lot of changes have occured? Well lets simulate that.  
+
+We already merged the code from `myNewBranch` into `master` with a pull request. So lets now do another pull request with `theirBranch` into the master branch. This means the master should have both changes from both developers. Back at the home page click on "New Pull Request", then compare to `theirBranch`. Here you will see
+```
+Can’t automatically merge. Don’t worry, you can still create the pull request.
+```
+This is happening because you changed a line in the README.md file on the same line that the other developer changed, then this was put into master. During the time that the other developer was working the master branch has changed. Github is unsure which change it should keep so it errors out. Github allows you to resolve conflicts within the UI so lets give that a shot first.
+
+Click on "Create pull request", and then on the next page click on "Resolve Conflicts". You should see something like this:
+```
+# newRepositoryName
+<<<<<<< theirBranch
+with change from the other developer
+=======
+with change number 1
+>>>>>>> master
+```
+It shows both changes and asks what to do. If this was a source file, the compatibility of these two lines may be critical. Lets adjust this file to look the way we want with both lines:
+```
+# newRepositoryName
+with change from the other developer
+with change number 1
+```
+Now click "Mark as resolved" <img src="./resources/resolved.png" width="150">   
+Then click Commit changes. This will commit the changes needed to resolved the changes. Sometimes a conflict requires additional code to make lines compatible so this commit includes these changes.  
+From here you can "Merge pull request" and "Confirm". go back to the repos home page, switch to the master branch. and you should see both the changes in the readme file.  
+
+Okay! That worked but it isn't always this easy to do conflict resolution. There are many times when you need to have your IDE to effectively correct a merge conflict. So lets do this again but all from the console.
+
+### Pulling/Merging
+This part will once again mean we will be playing the part of two developers. The "other" being the on in the github UI and "you" will be from your github CLI console.
+
+On your console lets switch to our branch:
+```
+git checkout myNewBranch
+```
+Open up the README.md file in your local text editor. it should still look like:
+```
+# newRepositoryName
+with change number 1
+```
+This is the change we made and then we submitted the first pull request. Not to be confused with the second pull request where we had the merge conflict.  
+As far as this branch is concerned that second change ("with change from the other developer") was never there. We only took changes FROM this branch (`myNewBranch`) and added to the master branch. Then the other developer put their changes into the master branch afterwards which this local branch never received. So right now their branch still has their change and yours still only has your one change. but the remote master has both changes because we merged them. Also note that your local master still has no changes! This is because we never downloaded the changes we made through the UI.
+```
+git checkout master
+```
+Open up the README.md file in your local text editor. it should still look like:
+```
+# newRepositoryName
+```
+Switch back to your personal branch so we can continue to make changes.
+```
+git checkout myNewBranch
+```
+
+So lets get started. The first thing we need to do is synchronize what is in the remote master with our local master as you just saw that it is outdated. If you want to see the status of how outdated your branches are without overwriting `checkout` the branch you want to download updates for, `fetch` the info from the remote git repo, get get the `status` of the current branch:
+```
+git checkout master
+git fetch --all
+git status
+```
+This should show that your copy of master is behind the remote master by some number of commits. We can update our local version of master using `pull`
+```
+git pull origin master
+```
+This will updates all the files on the master branch to match those in the remote. Now open your README.md file and you should see both changes.
+
+Okay now we need to switch back to our personal branch and continue working.
+```
+git checkout myNewBranch
+```
+We also want to make sure we are in sync with the master branch. You can use the `pull` command here to take all the commits from the master branch and put them into your current branch.
+```
+git pull origin master
+```
+this time instead of updating master it updated myNewBranch because that is the branch we are currently on. Now all of our local branches are in sync with what is in the remote repo.
+
+Now we are going to switch to the other developer so simulate the branch changing and fixing the merge conflict before we make the pull request.
+Go to the repo UI in your browser and switch to the master branch. (we are going to edit directly on the master branch, this is not always acceptable in most real world scenarios, we are only doing this for times sake).  
+Click the README.md file and then the edit icon. Then add in another change to the bottom so that it looks like this:
+```
+# newRepositoryName
+with change from the other developer  
+with change number 1  
+other developers change #2
+```
+At the bottom select commit changes. This simulates the master branch changing in the middle of our work.  
+
+Back to "you" now.  
+Switch to you local text editor and lets make another change.
+Make the README.md file look like this:
+```
+# newRepositoryName
+with change from the other developer
+with change number 1
+with another one of my changes
+```
+Save your work, `add` the file to stage for commit, check the `status` to make sure you have the correct files listed, `commit` your changes to save them on the branch
+```
+git add README.md
+git status
+git commit -m "my second change"
+```
+At this point in time we have created another conflict between the master branch and myNewBranch because the two bottom lines in the readme file have both been added with different content. At this point we could push our branch, make the pull request and then do a conflict resolution through the UI in the browser but lets say we want to be able to use our text editor or our IDE. To be sure that we will not have any merge conflicts we need to merge with master BEFORE we push our code and do the pull request.  
+So first lets pull in whatever is in the remote master, and put it into our branch.
+```
+git pull origin master
+```
+You should see a message that looks like:
+```
+* branch            master     -> FETCH_HEAD
+  20f5b7c..9322340  master     -> origin/master
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+```
+Open your README.md file in your text editor and you should see where the conflict is in a similar format we saw on the git UI. Fix the file so that it looks like:
+```
+# newRepositoryName
+with change from the other developer
+with change number 1
+with another one of my changes
+other developers change #2
+```
+Which includes both changes.  
+If we are happy with our merge resolution we can then commit, and push to our remote branch (git `-am` flag means automatically add all changed files and take the input message).
+```
+git commit -am "merging the readme file"
+git push origin myNewBranch
+```
+At this point the conflicts have been corrected before making its way to git, and your code is all up to date. Now you can continue to create the Pull Request into the master branch and you should not see any errors. Go ahead and do this pull request and see for yourself.
 
 
 
-##
 
 
 # Resources
