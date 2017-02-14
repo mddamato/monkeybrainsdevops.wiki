@@ -279,7 +279,7 @@ We also want to make sure we are in sync with the master branch. You can use the
 ```
 git pull origin master
 ```
-this time instead of updating master it updated myNewBranch because that is the branch we are currently on. Now all of our local branches are in sync with what is in the remote repo. We can continue working.
+this time instead of updating master it updated myNewBranch because that is the branch we are currently on. Now all of our local branches are in sync with what is in the remote repo.
 
 Now we are going to switch to the other developer so simulate the branch changing and fixing the merge conflict before we make the pull request.
 Go to the repo UI in your browser and switch to the master branch. (we are going to edit directly on the master branch, this is not always acceptable in most real world scenarios, we are only doing this for times sake).  
@@ -338,25 +338,6 @@ At this point the conflicts have been corrected before making its way to git, an
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-##
 
 
 # Resources
