@@ -4,6 +4,7 @@ For simple applications, running a few Docker containers is a relatively straigh
 
 Because Kubernetes plays such a vital role in Openshift, it is suggested that you give the Kubernetes Overview page a look (sections one through five): https://kubernetes.io/docs/tutorials/kubernetes-basics/
 * Note that while not all Kubernetes concepts are used or congruent in Openshift land, the overview should provide most of the fundamental knowledge of how it powers Openshift
+* The rest of this document will discuss concepts strictly from what Openshift supports
 
 ***
 
@@ -13,7 +14,35 @@ Origin official documentation https://docs.openshift.org/latest/welcome/index.ht
 
 Application creation https://docs.openshift.org/latest/dev_guide/application_lifecycle/new_app.html
 
+Deployment configuration https://docs.openshift.org/latest/dev_guide/deployments/basic_deployment_operations.html#dev-guide-basic-deployment-operations
+
 Using images https://docs.openshift.org/latest/dev_guide/managing_images.html
+
+***
+
+### Concepts Discussion
+
+##Openshift Resources
+
+**Pods**
+At the core, applications in Openshift are run as [pods](https://docs.openshift.org/latest/architecture/core_concepts/pods_and_services.html#pods). These are simply Docker containers running on a schedulable host. This can be verified by running a `docker ps` command on the host - when the application is up you should be able to see an active container with the name of your application, along with a corresponding "origin-pod" or "ose-pod" container which is part of the infrastructure components.
+
+Pods by themselves are not particularly practical. They can surely run your application, but various management features of Openshift will not be available, for example, ensuring availability of the application if the pod becomes disabled.
+
+**Replication Controllers (i.e. ReplicationControllers)**
+
+[ReplicationControllers](https://docs.openshift.org/latest/architecture/core_concepts/deployments.html#replication-controllers) provides a way to ensure that a certain number of pods are always running. This is one of the methods to help ensure application availability. In addition, the controllers also allow you to specify a particular configuration for your pods when they are created, such as their metadata and ports to be used.
+
+* Note that the ReplicationController resource have largely been superceded by DeploymentConfigs. It's likely the case that you won't be directly creating one, but it is still helpful to understand the functionality that it provides
+
+**Deployment Configurations (i.e. DeploymentConfigs)**
+[DeploymentConfigs](https://docs.openshift.org/latest/architecture/core_concepts/deployments.html#deployments-and-deployment-configurations) have the ability to create replication controllers and assume the features that they provide. In addition, DeploymentConfigs also provide a few extra abilities:
+
+1. A way to define when your application should redeploy itself, such as if the underlying image of your application changes
+
+2. A way to modify how the deployment should behave when a redeployment occurs. For example, the default behavior is `rolling`, which follows a canary deployment scheme
+
+3. Hooks that allow deployments to be modified before and after they trigger, such as running a particular command before your application starts to deploy 
 
 ***
 
