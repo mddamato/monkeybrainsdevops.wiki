@@ -44,6 +44,17 @@ Pods by themselves are not particularly practical. They can surely run your appl
 
 3. Hooks that allow deployments to be modified before and after they trigger, such as running a particular command before your application starts to deploy 
 
+**Services**
+[Services](https://docs.openshift.org/latest/architecture/core_concepts/pods_and_services.html#services) are what allow your applications to be reachable in a meaningful way. Without being backed by a Service, your pods can only be accessed either from within the node that it lives in or via the `podIP`, which exists for as long as the pod is active. These two methods aren't particular helpful to ensuring that your application remains accessible - if a pod is recreated, for example, then it is assigned a new podIP.
+
+Through a service, pods are assigned cluster IPs from a pool of internal IPs. In addition, an environment variable with the name of the service and the value of that IP is made available to other pods so that they can reference the original service using the service name. Services then not only allow your applications to reference one another easily, but it also makes sure that your pods continue to be accessible if they are recreated (e.g. during a redeployment).
+
+**Routes**
+[Routes](https://docs.openshift.org/latest/architecture/core_concepts/routes.html) allow your applications to be accessed from outside of Openshift. For this to be meaningful, you would also want to set up a DNS to route to your hostname.
+
+**Image Streams (i.e. ImageStreams)**
+[ImageStreams](https://docs.openshift.org/latest/architecture/core_concepts/builds_and_image_streams.html#image-streams) represent a number of versions (i.e. tags) of an image. Applications that references an imagestream have the ability to redeploy itself when a new version of the image becomes available; this is defined within the application's deploymentconfig.
+
 ***
 
 ### Workflows
