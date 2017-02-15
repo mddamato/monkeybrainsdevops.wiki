@@ -1,3 +1,3 @@
 ## Github
 
-[Home](Home.md)
+[Home](/wiki)
