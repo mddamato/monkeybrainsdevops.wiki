@@ -109,6 +109,7 @@ In order to create images, a corresponding Dockerfile is needed for use in the b
 3. Access the management console by pointing your browser to `localhost:8080` If the container started up correctly, you should be able to see the RabbitMQ management page and log in using the username/password pair guest/guest
 
 4. Stop and remove the container
+
     ```
     docker kill rabbitmq
     * This is a utility command that combines the functionalities of docker stop and docker rm

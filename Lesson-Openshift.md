@@ -18,11 +18,14 @@ Deployment configuration https://docs.openshift.org/latest/dev_guide/deployments
 
 Using images https://docs.openshift.org/latest/dev_guide/managing_images.html
 
+Best practices for images http://docs.projectatomic.io/container-best-practices/
 ***
 
 ### Concepts Discussion
 
 ##Openshift Resources
+
+A brief list and introduction of various Openshift resources are provided below. The descriptions are by no means comprehensive, and readers are recommended to follow the provided links for additional coverage.
 
 **Pods**
 At the core, applications in Openshift are run as [pods](https://docs.openshift.org/latest/architecture/core_concepts/pods_and_services.html#pods). These are simply Docker containers running on a schedulable host. This can be verified by running a `docker ps` command on the host - when the application is up you should be able to see an active container with the name of your application, along with a corresponding "origin-pod" or "ose-pod" container which is part of the infrastructure components.
@@ -54,6 +57,11 @@ Through a service, pods are assigned cluster IPs from a pool of internal IPs. In
 
 **Image Streams (i.e. ImageStreams)**
 [ImageStreams](https://docs.openshift.org/latest/architecture/core_concepts/builds_and_image_streams.html#image-streams) represent a number of versions (i.e. tags) of an image. Applications that references an imagestream have the ability to redeploy itself when a new version of the image becomes available; this is defined within the application's deploymentconfig.
+
+**Templates**
+[Templates](https://docs.openshift.org/latest/dev_guide/templates.html) serve as a composition of a group of Openshift resources. Typically, they are used to enable an application and its dependencies to be instantiated all at once. This is very useful especially for convenience as this makes it possible to define all the different DeploymentConfigs, Services, and Routes of an application's components, and then be able to deploy everything in a single command; even for simple applications, this is very useful for debugging as it allows applications to be quickly torn down and re-created.
+
+Creating templates from scratch is not a simple task. For this reason, it is recommended that the `oc export` command be used to create templates from an already running (preferably configured) application to use as the template's baseline.
 
 ***
 
