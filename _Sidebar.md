@@ -3,7 +3,7 @@
 [[Home]]
 
 ## Github
-
+[[Beginner Github Tutorial]]
 ## Gradle
 
 ## Spring
