@@ -7,7 +7,7 @@
 ## Gradle
 ## Spring
 [[Spring Tutorial - Postgres]]  
-[[Spring Tutorial - Active-MQ]]  
+[[Spring Tutorial - ActiveMQ]]  
 ## Testing
 ## Docker
 [[Docker References]]  
