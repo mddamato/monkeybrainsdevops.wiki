@@ -1,13 +1,13 @@
 ## Home
-[[Home]]
-[[Environment Setup (MacOS)]]
-[[Environment Setup (Windows)]]
+[[Home]]  
+[[Environment Setup (MacOS)]]  
+[[Environment Setup (Windows)]]  
 ## Github
-[[Beginner Github Tutorial]]
+[[Beginner Github Tutorial]]  
 ## Gradle
 ## Spring
 ## Testing
 ## Docker
-[[Docker References]]
+[[Docker References]]  
 ## OpenShift
 
