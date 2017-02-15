@@ -41,3 +41,6 @@ Note: When setting up in Unix environments, you can optionally allow `docker` to
 
 ### IDEs and Text Editors
 This is purely up to your preference. The more common choices for full fledged IDEs are usually [Eclipse](http://www.eclipse.org/downloads/) or [IntelliJ](https://www.jetbrains.com/idea/download/). For text editors, [Visual Studio Code](https://code.visualstudio.com) and [Atom](https://atom.io) are good cross platform choices. You may also want to try out [Sublime Text](https://www.sublimetext.com/3), which is another lightweight editor.
+
+### Download Openshift CLI tools
+Download the latest stable MacOS version from the [releases page](https://github.com/openshift/origin/releases) and extract to a location of your choice. Optionally, include this in your PATH.

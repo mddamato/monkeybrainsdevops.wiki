@@ -34,3 +34,6 @@ Note: When setting up in Unix environments, you can optionally allow `docker` to
 
 ### IDEs and Text Editors
 This is purely up to your preference. The more common choices for full fledged IDEs are usually [Eclipse](http://www.eclipse.org/downloads/) or [IntelliJ](https://www.jetbrains.com/idea/download/). For text editors, [Visual Studio Code](https://code.visualstudio.com) and [Atom](https://atom.io) are good cross platform choices. Also consider [Notepad++](https://notepad-plus-plus.org/download/) which is a very useful and lightweight editor.
+
+### Download Openshift CLI tools
+Download the latest stable Windows version from the [releases page](https://github.com/openshift/origin/releases) and extract to a location of your choice. Optionally, include this in your PATH.
