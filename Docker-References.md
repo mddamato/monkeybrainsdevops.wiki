@@ -17,11 +17,13 @@ Docker configuration: https://docs.docker.com/engine/admin/
 
 These are links to reference documentation for Docker, usually from Docker's official site. Be mindful of the version numbers of the documentation, as features can come and go rather easily in the Docker world.
 
-On the CLI: https://docs.docker.com/v1.12/engine/reference/commandline/
+Dockerfiles: https://docs.docker.com/engine/reference/builder/
 
-On building images: https://docs.docker.com/v1.12/engine/reference/builder/
+CLI: https://docs.docker.com/v1.12/engine/reference/commandline/
 
-On running the images: https://docs.docker.com/v1.12/engine/reference/run/
+Building images: https://docs.docker.com/v1.12/engine/reference/builder/
+
+Running images: https://docs.docker.com/v1.12/engine/reference/run/
 
 **When in doubt, pass in** `--help` **to your docker command to view its help page (such as for the available options for that command). For in-depth information, check out the above links.**
 
@@ -37,6 +39,7 @@ This provides you with the most basic of basics workflow in using Docker. No opt
 2. Once your image has been built successfully, you can verify this through `docker images`.
 3. Then to run your image, you can use `docker run image_name` to create a container of your image and start it. And to stop the image, hit `Ctrl+C`.
 4. Finally, you can delete your image once you are done with it by running `docker rmi image_name`.
+
 
 **Fun with options**
 
@@ -70,6 +73,10 @@ which isn't particularly helpful. The simplest way around this is to use the ima
     curl https://registry.hub.docker.com/v2/repositories/library/rabbitmq/tags/ | jq ".results[].name"
 
 This would yield a list of all the "name" attributes from the image, in this case, RabbitMQ. Note that even with this method you must know the tags URL. However, this may be useful if you have a need to retrieve your image's tags via a script, such as when performed in a Jenkins job.
+
+**Dockerfiles**
+
+In order to create images, a corresponding Dockerfile is needed for use in the build process. Generally, Dockerfiles start off with some starting image (e.g. some Unix distro) which provides your application with a base filesystem to work from. Afterwards, each additional statement in the Dockerfile commits changes to that base until it is ready for an application to run on. For this reason, Dockerfiles can be very as complicated as the application requires. Docker Hub is a good place to check out examples of the various Dockerfiles that many common images use, such as [Postgres](https://github.com/docker-library/postgres/blob/5159417968c6a08e2ed784498cba28f22a74b03e/9.6/Dockerfile) and [RabbitMQ](https://github.com/docker-library/rabbitmq/blob/366975d8089b28fb2a58054835f80e1a74328d05/debian/Dockerfile) - these are very good references of Dockerfiles that use a wide variety of commands along with a more complex build process.
 
 ***
 
