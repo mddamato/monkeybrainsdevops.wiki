@@ -28,6 +28,7 @@ Best practices for images http://docs.projectatomic.io/container-best-practices/
 A brief list and introduction of various Openshift resources are provided below. The descriptions are by no means comprehensive, and readers are recommended to follow the provided links for additional coverage.
 
 **Pods**
+
 At the core, applications in Openshift are run as [pods](https://docs.openshift.org/latest/architecture/core_concepts/pods_and_services.html#pods). These are simply Docker containers running on a schedulable host. This can be verified by running a `docker ps` command on the host - when the application is up you should be able to see an active container with the name of your application, along with a corresponding "origin-pod" or "ose-pod" container which is part of the infrastructure components.
 
 Pods by themselves are not particularly practical. They can surely run your application, but various management features of Openshift will not be available, for example, ensuring availability of the application if the pod becomes disabled.
@@ -39,6 +40,7 @@ Pods by themselves are not particularly practical. They can surely run your appl
 * Note that the ReplicationController resource have largely been superceded by DeploymentConfigs. It's likely the case that you won't be directly creating one, but it is still helpful to understand the functionality that it provides
 
 **Deployment Configurations (i.e. DeploymentConfigs)**
+
 [DeploymentConfigs](https://docs.openshift.org/latest/architecture/core_concepts/deployments.html#deployments-and-deployment-configurations) have the ability to create replication controllers and assume the features that they provide. In addition, DeploymentConfigs also provide a few extra abilities:
 
 1. A way to define when your application should redeploy itself, such as if the underlying image of your application changes
@@ -48,17 +50,21 @@ Pods by themselves are not particularly practical. They can surely run your appl
 3. Hooks that allow deployments to be modified before and after they trigger, such as running a particular command before your application starts to deploy 
 
 **Services**
+
 [Services](https://docs.openshift.org/latest/architecture/core_concepts/pods_and_services.html#services) are what allow your applications to be reachable in a meaningful way. Without being backed by a Service, your pods can only be accessed either from within the node that it lives in or via the `podIP`, which exists for as long as the pod is active. These two methods aren't particular helpful to ensuring that your application remains accessible - if a pod is recreated, for example, then it is assigned a new podIP.
 
 Through a service, pods are assigned cluster IPs from a pool of internal IPs. In addition, an environment variable with the name of the service and the value of that IP is made available to other pods so that they can reference the original service using the service name. Services then not only allow your applications to reference one another easily, but it also makes sure that your pods continue to be accessible if they are recreated (e.g. during a redeployment).
 
 **Routes**
+
 [Routes](https://docs.openshift.org/latest/architecture/core_concepts/routes.html) allow your applications to be accessed from outside of Openshift. For this to be meaningful, you would also want to set up a DNS to route to your hostname.
 
 **Image Streams (i.e. ImageStreams)**
+
 [ImageStreams](https://docs.openshift.org/latest/architecture/core_concepts/builds_and_image_streams.html#image-streams) represent a number of versions (i.e. tags) of an image. Applications that references an imagestream have the ability to redeploy itself when a new version of the image becomes available; this is defined within the application's deploymentconfig.
 
 **Templates**
+
 [Templates](https://docs.openshift.org/latest/dev_guide/templates.html) serve as a composition of a group of Openshift resources. Typically, they are used to enable an application and its dependencies to be instantiated all at once. This is very useful especially for convenience as this makes it possible to define all the different DeploymentConfigs, Services, and Routes of an application's components, and then be able to deploy everything in a single command; even for simple applications, this is very useful for debugging as it allows applications to be quickly torn down and re-created.
 
 Creating templates from scratch is not a simple task. For this reason, it is recommended that the `oc export` command be used to create templates from an already running (preferably configured) application to use as the template's baseline.
