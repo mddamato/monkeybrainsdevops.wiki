@@ -79,6 +79,14 @@ This would yield a list of all the "name" attributes from the image, in this cas
 In order to create images, a corresponding Dockerfile is needed for use in the build process. Generally, Dockerfiles start off with some starting image (e.g. some Unix distro) which provides your application with a base filesystem to work from. Afterwards, each additional statement in the Dockerfile commits changes to that base until it is ready for an application to run on. For this reason, Dockerfiles can be very as complicated as the application requires. Docker Hub is a good place to check out examples of the various Dockerfiles that many common images use, such as [Postgres](https://github.com/docker-library/postgres/blob/5159417968c6a08e2ed784498cba28f22a74b03e/9.6/Dockerfile) and [RabbitMQ](https://github.com/docker-library/rabbitmq/blob/366975d8089b28fb2a58054835f80e1a74328d05/debian/Dockerfile) - these are very good references of Dockerfiles that use a wide variety of commands along with a more complex build process.
 
 **Docker Volumes**
+
+Docker by default stores data within the container that an image runs on. Any filesystem changes, such as logs generated from applications, are therefore ephemeral and exist only for the life of the container. There are a few ways to provide persistence for different situations. 
+
+One method, similar to how images are built, is through the `docker commit` command, which will add any new changes in the image as a new layer. This can be useful for debugging, but it would ultimately be a better practice to update (or create) the image's Dockerfile instead. However, this strategy would be impractical as a means to persist application data.
+
+Instead, Docker has the concept of volumes which when used will create (by default) a directory on the machine machine that is mapped into the container's filesystem; depending on the operating system, this location can be different - e.g. `/var/lib/docker` for Linux. Because the directory on the host is not removed when the container is, containers that are destroyed and recreated can continue to access the contents of that directory as long as it is mapped appropriately (e.g. using the `VOLUME` Dockerfile statement, or the `-v` flag via `docker run`)
+
+
 ***
 
 ### Application Examples
