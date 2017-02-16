@@ -32,6 +32,11 @@ Otherwise, you can either request access to an EC2 instance, or use Docker via a
 
 Note: When setting up in Unix environments, you can optionally allow `docker` to be used from a non-root user. Follow the steps [here](https://docs.docker.com/engine/installation/linux/linux-postinstall/#/manage-docker-as-a-non-root-user)
 
+## Setting up insecure registries
+If you plan on connecting to insecure registries (i.e. not over HTTPS), open up the Preferences panel after installing Docker by clicking on the whale icon in the System Tray icons area and then `Settings` In the `Daemon` tab, switch to the `Advanced` toggle option and then supply your registry's hostname as the value into the `insecure-registries` key. Note that the value is part of an array, so your hostname should be in double quotes. Then select `Apply` and once Docker restarts, test your configuration by attempting to log in to the registry
+
+    oc login -u username -p password -e doesntmatter registry_url
+
 ### IDEs and Text Editors
 This is purely up to your preference. The more common choices for full fledged IDEs are usually [Eclipse](http://www.eclipse.org/downloads/) or [IntelliJ](https://www.jetbrains.com/idea/download/). For text editors, [Visual Studio Code](https://code.visualstudio.com) and [Atom](https://atom.io) are good cross platform choices. Also consider [Notepad++](https://notepad-plus-plus.org/download/) which is a very useful and lightweight editor.
 

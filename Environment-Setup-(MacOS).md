@@ -39,6 +39,11 @@ Docker for Mac v1.12.6 is mirrored [here](https://fs.rezie.uk/utils/mac/docker/1
 
 Note: When setting up in Unix environments, you can optionally allow `docker` to be used from a non-root user. Follow the steps [here](https://docs.docker.com/engine/installation/linux/linux-postinstall/#/manage-docker-as-a-non-root-user)
 
+## Setting up insecure registries
+If you plan on connecting to insecure registries (i.e. not over HTTPS), open up the Preferences panel after installing Docker by clicking on the whale icon on the menu bar and then `Preferences...` In the `Advanced` tab, hit the `+` button and then input your registry's URL. Then select `Apply & Restart` and then after Docker restarts, test your configuration by attempting to log in to the registry
+
+    oc login -u username -p password -e doesntmatter registry_url
+
 ### IDEs and Text Editors
 This is purely up to your preference. The more common choices for full fledged IDEs are usually [Eclipse](http://www.eclipse.org/downloads/) or [IntelliJ](https://www.jetbrains.com/idea/download/). For text editors, [Visual Studio Code](https://code.visualstudio.com) and [Atom](https://atom.io) are good cross platform choices. You may also want to try out [Sublime Text](https://www.sublimetext.com/3), which is another lightweight editor.
 
