@@ -15,6 +15,6 @@ After becoming familiar with building a basic Spring project, the next step is t
 * One of the instructions involves the docker push command, which the guide notes will fail unless the image is tagged properly. If a private registry has been set up, it is possible to use that, if desired
 
 ### Reference guides and links
-* All guides below are for Spring Boot unless otherwise noted
+* All guides below are for Spring Boot unless noted otherwise
 
 All-in-one reference https://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/
