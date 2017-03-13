@@ -35,7 +35,7 @@ Use Homebrew to install Gradle
 You can also install or check out other configurations via Gradle's official [instructions](https://gradle.org/install#manually).
 
 ### Install Docker
-Docker for Mac v1.12.6 is mirrored [here](https://fs.rezie.uk/utils/mac/docker/1.12.6.14937/Docker.dmg).
+Docker for Mac v1.12.x is currently compatible with Origin.
 
 Note: When setting up in Unix environments, you can optionally allow `docker` to be used from a non-root user. Follow the steps [here](https://docs.docker.com/engine/installation/linux/linux-postinstall/#/manage-docker-as-a-non-root-user)
 
