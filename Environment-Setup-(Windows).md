@@ -27,7 +27,7 @@ You can verify that the JDK version has been installed (as opposed to the JRE) b
 Install via Gradle's official [instructions](https://gradle.org/install#manually).
 
 ### Install Docker
-If you are on Windows 10, docker 1.12.6 is mirrored [here](https://fs.rezie.uk/utils/win/docker/1.12.6.9655/InstallDocker.msi).
+If you are on Windows 10, docker 1.12.x is currently compatible with Origin.
 Otherwise, you can either request access to an EC2 instance, or use Docker via a Linux VM (e.g. with Virtualbox)
 
 Note: When setting up in Unix environments, you can optionally allow `docker` to be used from a non-root user. Follow the steps [here](https://docs.docker.com/engine/installation/linux/linux-postinstall/#/manage-docker-as-a-non-root-user)
